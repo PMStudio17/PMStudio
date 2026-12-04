@@ -222,8 +222,177 @@ body::before {
 
   /* ... sampai akhir blok tambahan beranda ... */
 
-} /* 👈 KETIK KURUNG TUTUP INI DI ATAS </style> */
+} /* 👈 KETIK KURUNG TUTUP INI DI ATAS  */
+/* =========================================================
+   MODE GELAP / TERANG LENGKAP (KHUSUS TAMPILAN LAYAR)
+   ========================================================= */
+@media screen {
+  /* Tombol Pengalih Tema di Samping Logout */
+  #btnTemaMode {
+    background-color: #334155 !important;
+    color: #f8fafc !important;
+    border: 1px solid #64748b !important;
+    padding: 6px 12px !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+    font-weight: bold !important;
+    cursor: pointer !important;
+    margin-right: 8px !important;
+  }
 
+  #btnTemaMode:hover {
+    background-color: #f7c948 !important;
+    color: #1e242b !important;
+  }
+
+  /* Lapisan redup lembut di atas gambar ruang kantor saat Mode Gelap aktif */
+  body.dark-mode::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 17, 32, 0.74);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* Bar Menu Sticky & Tombol Tab */
+  body.dark-mode .tabs {
+    background: rgba(15, 23, 42, 0.92) !important;
+    border-bottom: 1px solid #334155 !important;
+  }
+
+  body.dark-mode .tab {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border: 1px solid #334155 !important;
+  }
+
+  body.dark-mode .tab.active {
+    background: #0284c7 !important;
+    color: #ffffff !important;
+  }
+
+  /* Paksa Seluruh Panel Aktif & Container Menjadi Gelap */
+  body.dark-mode .panel,
+  body.dark-mode .panel.active,
+  body.dark-mode .container,
+  body.dark-mode .card,
+  body.dark-mode #pLive,
+  body.dark-mode #pRekap,
+  body.dark-mode #pInput,
+  body.dark-mode #pClient,
+  body.dark-mode #pLagu,
+  body.dark-mode #pData {
+    background: rgba(15, 23, 42, 0.94) !important;
+    color: #f1f5f9 !important;
+    border-color: #334155 !important;
+  }
+
+  /* Kartu Saldo Hijau, Kuning, Biru Muda di dalam Saldo Pendapatan */
+  body.dark-mode #pLive div[style*="background"],
+  body.dark-mode .panel.active div[style*="background:#"],
+  body.dark-mode .panel.active div[style*="background: #"] {
+    background: #1e293b !important;
+    border-color: #475569 !important;
+    color: #f8fafc !important;
+  }
+
+  /* Pertahankan kartu TOTAL SALDO biru gelap tetap menonjol */
+  body.dark-mode #pLive div[style*="#0f172a"],
+  body.dark-mode #pLive div[style*="#1e293b"] {
+    background: #020617 !important;
+  }
+
+  /* Judul, Label, dan Teks di dalam Panel */
+  body.dark-mode h1, body.dark-mode h2, body.dark-mode h3,
+  body.dark-mode h4, body.dark-mode label, body.dark-mode td,
+  body.dark-mode p, body.dark-mode span, body.dark-mode div {
+    color: #e2e8f0 !important;
+  }
+
+  /* Tabel Umum */
+  body.dark-mode table tbody tr {
+    background-color: #1e293b !important;
+  }
+
+  body.dark-mode table tbody tr:nth-child(even) {
+    background-color: #0f172a !important;
+  }
+
+  body.dark-mode table td, body.dark-mode table th {
+    border-color: #334155 !important;
+  }
+
+  /* Kotak Input & Dropdown */
+  body.dark-mode input,
+  body.dark-mode select,
+  body.dark-mode textarea {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+    border: 1px solid #475569 !important;
+  }
+
+  /* =========================================================
+     PERLINDUNGAN KERTAS INVOICE (#printArea) & SLIP GAJI (#box2Slip)
+     Agar tetap putih & biru cerah saat Mode Gelap aktif
+     ========================================================= */
+  body.dark-mode #printArea,
+  body.dark-mode #printArea *,
+  body.dark-mode #box2Slip,
+  body.dark-mode #box2Slip * {
+    color: #0f172a !important;
+  }
+
+  /* Latar Kertas & Seluruh Baris Isi Tabel Invoice & Slip Gaji tetap Putih */
+  body.dark-mode #printArea,
+  body.dark-mode #printArea table tbody tr,
+  body.dark-mode #printArea table td,
+  body.dark-mode #box2Slip > div,
+  body.dark-mode #box2Slip table tbody tr,
+  body.dark-mode #box2Slip table td {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  /* Header Tabel Biru Gelap pada Invoice tetap Biru dengan Teks Putih */
+  body.dark-mode #printArea table thead th,
+  body.dark-mode #printArea table th {
+    background: #1e3a5f !important;
+    background-color: #1e3a5f !important;
+    color: #ffffff !important;
+  }
+
+  /* Kotak TOTAL TAGIHAN Biru pada Invoice tetap Biru dengan Teks Putih */
+  body.dark-mode #printArea div[style*="#0284c7"],
+  body.dark-mode #printArea div[style*="#0284c7"] *,
+  body.dark-mode #printArea td[style*="#0284c7"],
+  body.dark-mode #printArea td[style*="#0284c7"] * {
+    background: #0284c7 !important;
+    background-color: #0284c7 !important;
+    color: #ffffff !important;
+  }
+
+  /* Kotak Terbilang & Instruksi Pembayaran pada Invoice tetap Cerah */
+  body.dark-mode #printArea div[style*="#e0f2fe"],
+  body.dark-mode #printArea div[style*="#f8fafc"],
+  body.dark-mode #printArea div[style*="#f1f5f9"] {
+    background: #e0f2fe !important;
+    background-color: #e0f2fe !important;
+    color: #0f172a !important;
+  }
+
+  /* Baris Judul Biru Muda (Dana Bisnis & Paypal) pada Slip Gaji */
+  body.dark-mode #box2Slip table tr[style*="#e0f2fe"],
+  body.dark-mode #box2Slip table tr[style*="#bae6fd"],
+  body.dark-mode #box2Slip table th,
+  body.dark-mode #box2Slip div[style*="#bae6fd"],
+  body.dark-mode #box2Slip div[style*="#e0f2fe"] {
+    background: #bae6fd !important;
+    background-color: #bae6fd !important;
+    color: #0f172a !important;
+  }
+}
 </style>	
 </head>
 <body>
@@ -3080,6 +3249,152 @@ window.addEventListener('load', function() {
         renderLiveAsli.apply(this, arguments);
         jalankanFilterBulanSaldo();
       };
+    }
+  });
+})();
+</script>
+<script>
+(function() {
+  var KUNCI_TEMA = 'pms_tema_gelap_v1';
+
+  function terapkanTema(isGelap) {
+    var btn = document.getElementById('btnTemaMode');
+    if (isGelap) {
+      document.body.classList.add('dark-mode');
+      if (btn) btn.innerHTML = '☀️ Mode Terang';
+    } else {
+      document.body.classList.remove('dark-mode');
+      if (btn) btn.innerHTML = '🌙 Mode Gelap';
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', function() {
+    var tombolLogout = null;
+    var semuaTombol = document.querySelectorAll('.top button, button');
+    for (var i = 0; i < semuaTombol.length; i++) {
+      if (semuaTombol[i].textContent.trim().toLowerCase() === 'logout') {
+        tombolLogout = semuaTombol[i];
+        break;
+      }
+    }
+
+    if (tombolLogout && tombolLogout.parentElement && !document.getElementById('btnTemaMode')) {
+      var btnTema = document.createElement('button');
+      btnTema.type = 'button';
+      btnTema.id = 'btnTemaMode';
+      btnTema.innerHTML = '🌙 Mode Gelap';
+      btnTema.onclick = function() {
+        var sekarangGelap = !document.body.classList.contains('dark-mode');
+        localStorage.setItem(KUNCI_TEMA, sekarangGelap ? '1' : '0');
+        terapkanTema(sekarangGelap);
+      };
+      tombolLogout.parentElement.insertBefore(btnTema, tombolLogout);
+    }
+
+    var tersimpanGelap = localStorage.getItem(KUNCI_TEMA) === '1';
+    terapkanTema(tersimpanGelap);
+  });
+})();
+</script>
+
+<script>
+(function() {
+  var namaBulanIndo = [
+    'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+    'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+  ];
+
+  function dapatkanTglAkhirBulan(nilaiYYYYMM) {
+    if (!nilaiYYYYMM || nilaiYYYYMM.length < 7) return '';
+    var tahun = parseInt(nilaiYYYYMM.slice(0, 4), 10);
+    var bulan = parseInt(nilaiYYYYMM.slice(5, 7), 10);
+    var tglTerakhir = new Date(tahun, bulan, 0).getDate();
+    return tglTerakhir + ' ' + namaBulanIndo[bulan - 1] + ' ' + tahun;
+  }
+
+  function cariKotakPeriodeSlip() {
+    // Cari langsung di dalam panel Slip Gaji (atau elemen yang memiliki teks "Tgl TTD")
+    var semuaMonth = document.querySelectorAll('input[type="month"]');
+    for (var i = 0; i < semuaMonth.length; i++) {
+      var el = semuaMonth[i];
+      if (el.id === 'filterBulanRekap' || el.id === 'filterBulanSaldo') continue;
+
+      // Pastikan elemen ini berada di baris yang sama dengan "Tgl TTD" atau "Admin Penarikan"
+      var wadah = el.closest('div');
+      if (wadah && (wadah.textContent.indexOf('Tgl TTD') !== -1 || wadah.textContent.indexOf('Admin Penarikan') !== -1)) {
+        return el;
+      }
+    }
+    // Jika tidak ketemu lewat wadah terdekat, ambil input[type="month"] yang paling terakhir muncul di halaman
+    var kandidat = [];
+    for (var j = 0; j < semuaMonth.length; j++) {
+      if (semuaMonth[j].id !== 'filterBulanRekap' && semuaMonth[j].id !== 'filterBulanSaldo') {
+        kandidat.push(semuaMonth[j]);
+      }
+    }
+    return kandidat.length > 0 ? kandidat[kandidat.length - 1] : null;
+  }
+
+  function paksaUpdateSlip(resetBulanSekarang) {
+    var skrg = new Date();
+    var yyyy = skrg.getFullYear();
+    var mm = String(skrg.getMonth() + 1).padStart(2, '0');
+    var nilaiBulanSekarang = yyyy + '-' + mm; // '2026-12'
+
+    var inpPeriode = cariKotakPeriodeSlip();
+    if (inpPeriode && resetBulanSekarang) {
+      inpPeriode.value = nilaiBulanSekarang;
+      inpPeriode.setAttribute('value', nilaiBulanSekarang);
+    }
+
+    var bulanAktif = (inpPeriode && inpPeriode.value) ? inpPeriode.value : nilaiBulanSekarang;
+    var tglTtdBaru = dapatkanTglAkhirBulan(bulanAktif);
+
+    // Perbarui kotak Tgl TTD
+    var semuaInputTeks = document.querySelectorAll('input[type="text"], input:not([type])');
+    for (var j = 0; j < semuaInputTeks.length; j++) {
+      var inp = semuaInputTeks[j];
+      var nilaiLama = (inp.value || '').trim();
+      var teksSekitar = inp.parentElement ? inp.parentElement.textContent : '';
+      if (
+        teksSekitar.indexOf('Tgl TTD') !== -1 &&
+        (nilaiLama.indexOf('202') !== -1 || inp.id.toLowerCase().indexOf('ttd') !== -1)
+      ) {
+        inp.value = tglTtdBaru;
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        inp.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+
+    // Jalankan fungsi hitung ulang bawaan input Periode agar isi kartu slip ikut berubah
+    if (inpPeriode && resetBulanSekarang) {
+      if (typeof inpPeriode.onchange === 'function') {
+        inpPeriode.onchange();
+      }
+      inpPeriode.dispatchEvent(new Event('input', { bubbles: true }));
+      inpPeriode.dispatchEvent(new Event('change', { bubbles: true }));
+      if (typeof window.hitungSlipSimple === 'function') {
+        window.hitungSlipSimple();
+      }
+    }
+  }
+
+  window.addEventListener('load', function() {
+    setTimeout(function() { paksaUpdateSlip(true); }, 200);
+    setTimeout(function() { paksaUpdateSlip(true); }, 800);
+  });
+
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.textContent && e.target.textContent.trim() === 'Slip Gaji') {
+      setTimeout(function() { paksaUpdateSlip(true); }, 50);
+      setTimeout(function() { paksaUpdateSlip(true); }, 250);
+    }
+  });
+
+  document.addEventListener('change', function(e) {
+    var inpPeriode = cariKotakPeriodeSlip();
+    if (e.target && inpPeriode && e.target === inpPeriode) {
+      paksaUpdateSlip(false);
     }
   });
 })();
