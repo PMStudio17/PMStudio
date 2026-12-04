@@ -263,6 +263,7 @@ body::before {
 <option>Alternative 2 Playlist Placement</option>
 <option>Alternative 3 Playlist Placement</option>
 <option>Alternative 4 Playlist Placement</option>
+<option>Alternative 5 Playlist Placement</option>
 </select></div>
       <div class="fg"><label>Join Date (Live Mulai)</label><input type="date" id="fMulai"></div>
       <div class="fg"><label>Expired (Live Selesai)</label><input type="date" id="fSelesai"></div>
@@ -428,6 +429,14 @@ body::before {
             <td style="text-align: center; font-weight: bold;" class="out-pl">0</td>
             <td style="text-align: center;" class="out-murni">0</td>
             <td style="text-align: center;"><input type="number" min="0" class="in-tot-pl" data-pl="Alternative 4" value="0" oninput="hitungTabelLaguLive(true)" style="width: 65px; text-align: center; border: 1px solid #cbd5e1; border-radius: 3px; padding: 3px;"></td>
+          </tr>
+		  <tr>
+            <td style="padding: 7px 10px;">Alternative 5 Playlist</td>
+            <td style="text-align: center;"><input type="number" class="in-ind" data-pl="Alternative 5" value="0" readonly style="width: 60px; text-align: center; border: 1px solid #cbd5e1; border-radius: 3px; padding: 3px; background: #f1f5f9; font-weight: bold;"></td>
+            <td style="text-align: center;"><input type="number" class="in-inter" data-pl="Alternative 5" value="0" readonly style="width: 60px; text-align: center; border: 1px solid #cbd5e1; border-radius: 3px; padding: 3px; background: #f1f5f9; font-weight: bold;"></td>
+            <td style="text-align: center; font-weight: bold;" class="out-pl">0</td>
+            <td style="text-align: center;" class="out-murni">0</td>
+            <td style="text-align: center;"><input type="number" min="0" class="in-tot-pl" data-pl="Alternative 5" value="0" oninput="hitungTabelLaguLive(true)" style="width: 65px; text-align: center; border: 1px solid #cbd5e1; border-radius: 3px; padding: 3px;"></td>
           </tr>
         </tbody>
 
@@ -706,6 +715,7 @@ function jalankanHitungLaguLive(simpan) {
     'Alternative 2': { ind: 0, inter: 0 },
     'Alternative 3': { ind: 0, inter: 0 },
     'Alternative 4': { ind: 0, inter: 0 }
+	'Alternative 5': { ind: 0, inter: 0 }
   };
 
   sumberDb.forEach(function(x) {
